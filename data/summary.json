@@ -1,11 +1,11 @@
 {
   "organization": "Torchbearer Community",
-  "updated": "2026-11-17",
+  "updated": "2026-11-23",
   "dataThrough": {
-    "start": "2026-11-09",
-    "end": "2026-11-15"
+    "start": "2026-11-16",
+    "end": "2026-11-22"
   },
-  "totalAudience": 1375,
+  "totalAudience": 1383,
   "platforms": {
     "x": {
       "name": "X / Twitter",
@@ -83,13 +83,13 @@
       "name": "Bluesky",
       "handle": "jointorchbearer.bsky.social",
       "url": "https://bsky.app/profile/jointorchbearer.bsky.social",
-      "audience": 17,
+      "audience": 25,
       "audienceMetric": "followers",
-      "asOf": "2026-11-09",
-      "change": 0,
-      "changeSince": "2026-11-02",
+      "asOf": "2026-11-16",
+      "change": 8,
+      "changeSince": "2026-11-09",
       "weeklyEngagements": 0,
-      "engagementsWeek": "2026-11-09"
+      "engagementsWeek": "2026-11-16"
     },
     "threads": {
       "name": "Threads",
@@ -359,6 +359,11 @@
       "start": "2026-11-09",
       "end": "2026-11-15",
       "total": 1375
+    },
+    {
+      "start": "2026-11-16",
+      "end": "2026-11-22",
+      "total": 1383
     }
   ],
   "dashboardUrl": "https://torchbearercommunity.github.io/torchbearer-social-kpis/"
