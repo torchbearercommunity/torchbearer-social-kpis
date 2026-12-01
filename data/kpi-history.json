@@ -1,6 +1,6 @@
 {
   "organization": "Torchbearer Community",
-  "updated": "2026-11-23",
+  "updated": "2026-12-01",
   "platforms": {
     "x": {
       "name": "X / Twitter",
@@ -2130,6 +2130,17 @@
           "engagements": 0,
           "posts": 0,
           "followers": 25
+        }
+      }
+    },
+    {
+      "start": "2026-11-23",
+      "end": "2026-11-29",
+      "platforms": {
+        "bluesky": {
+          "engagements": 0,
+          "posts": 0,
+          "followers": 28
         }
       }
     }
