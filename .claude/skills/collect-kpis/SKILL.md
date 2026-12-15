@@ -48,12 +48,28 @@ that is the browser to-do list.
      x, youtube, threads.
    - Kevin's personal profile `6f74ec9d-ec80-44b7-b0da-64fb931a8ddf`:
      linkedin, facebook.
+
+   Call `list_connected_browsers` first. **If the TBC ID is not listed**, that
+   profile's Chrome window is closed or its extension is asleep. The ID itself
+   has not changed, and another browser in the list is not the TBC profile (on
+   2026-12-15 an unknown third browser was listed, signed in as @kevinlotto).
+   Open the TBC window; the script also waits 15 seconds for the extension:
+   ```
+   node scripts/open-tbc-chrome.mjs
+   ```
+   Then list again. Still missing: collect the personal-profile platforms first
+   and list once more afterwards. Missing even then: put instagram, substack, x,
+   youtube and threads on the `blocked` list and tell Kevin in the Discord
+   summary that the TBC Chrome window would not connect. Whenever this step ran,
+   say so in the summary, and whether it worked.
+
    `select_browser` the TBC one first (never AskUserQuestion), then
    `tabs_context_mcp` with `createIfEmpty`, and confirm
-   `x.com/i/account_analytics` shows @JoinTorchbearer. If an ID is missing or
-   the check fails, use that check to tell the profiles apart and put the new
-   IDs in the Discord summary. Switch with `select_browser` for the personal
-   group; tab IDs do not carry across browsers.
+   `x.com/i/account_analytics` shows @JoinTorchbearer. A browser with a
+   different ID counts as the TBC profile only if that check passes in it (an
+   extension reinstall would give a new ID); put the new ID in the Discord
+   summary. Switch with `select_browser` for the personal group; tab IDs do not
+   carry across browsers.
 2. **Site-access probe**: `navigate` to each domain still needed. Any
    "Navigation to this domain is not allowed", or an approval prompt that times
    out with nobody there → add that platform to a `blocked` list and skip it
