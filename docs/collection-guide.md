@@ -45,6 +45,15 @@ private" on the TBC dashboard. Each profile approves sites separately; a site
 that was never approved raises a prompt that blocks unattended runs.
 TBC has no TikTok account; it was dropped from the dashboard in November 2026.
 
+A third browser can be listed. On 2026-12-15 it was
+`73ac6a8d-8834-4aef-8053-8421ca5e1807`: a Chrome signed in to the same Claude
+account that is not one of this computer's Chrome profiles (no `onThisComputer`
+flag, X signed in as @kevinlotto, Substack signed out). It is not the TBC profile;
+do not collect from it. When `f869c2a9…` is missing from the list, the TBC
+profile's extension is simply not connected: that day it came back under the same
+ID three seconds after the TBC Chrome window became active. The IDs themselves
+have not changed since November.
+
 ## Catching up after missed weeks (methods proven on 2026-11-12)
 
 Each of these returns daily numbers for a long range in one page load, so ten
@@ -52,7 +61,12 @@ missed weeks cost about the same as one. Sum the days Monday to Sunday.
 
 - **X**: on Account overview pick 3M, then the download icon. The CSV is built in
   the page: wrap `URL.createObjectURL` first to keep the Blob, then read its text
-  (no need to open the Downloads folder). Columns include Impressions,
+  (no need to open the Downloads folder). Making
+  `HTMLAnchorElement.prototype.click` a no-op for anchors that carry a `download`
+  attribute first keeps the file from being saved at all. Summing the daily rows
+  Monday to Sunday reproduces the week's overview cards (checked against the
+  recorded week of Nov 30, 2026), so the date picker is not needed for impressions,
+  engagements or profile visits. Columns include Impressions,
   Engagements, Profile visits, New follows, Unfollows. "Create Post" is not the
   number of posts published. New follows minus unfollows does not reconcile with
   the follower total (off by 7 over ten weeks), so past follower totals stay null.
@@ -74,10 +88,14 @@ missed weeks cost about the same as one. Sum the days Monday to Sunday.
   total N days ago. That gives every past week's total; it matched the recorded
   232 for Aug 9 exactly. `/publish/posts/published` lists each post's date, views
   and open rate for the per-post `views`, `openRate` and `posts` fields.
-- **Facebook**: the insights results page only reaches back 28 days.
+- **Facebook**: the insights results page reaches back about a month (30 days on
+  2026-12-15, 28 before), so a missed week has to be read within about three weeks
+  of its Sunday.
 - **Instagram**: nothing weekly is recoverable. Record the follower total.
 - **Threads**: now at `threads.com`; the extension may refuse page scripts there,
-  so read the follower count from a screenshot of the profile.
+  so read the follower count from a screenshot of the profile. Insights accept a
+  custom range (see the Threads section), so a past week's `views` and
+  `interactions` can still be read.
 
 ## Browser prerequisites
 
@@ -136,8 +154,9 @@ Fields: `followers`, `verifiedFollowers`, `impressions`, `engagements`,
 counts are not shown, so backfilled weeks leave `followers` null.
 
 ### instagram — Torchbearer Community (browser, or Meta API)
-`instagram.com/accounts/insights/` → Account insights, **Last 7 days** (no custom
-ranges exist). Views, Viewers → `reach`, Interactions, Profile visits, Followers.
+`instagram.com/accounts/insights/?timeframe=7` opens Account insights on **Last 7
+days** (the page defaults to 30 days; no custom ranges exist and the menu shows no
+dates). Views, Viewers → `reach`, Interactions, Profile visits, Followers.
 Fields: `followers`, `views`, `reach`, `interactions`, `profileVisits`,
 `reachToInteractionRate` (= interactions ÷ reach × 100). Instagram is **not**
 linked in the Meta Business Suite this org uses; use instagram.com directly.
@@ -149,7 +168,10 @@ tab's custom date range fails to load ("Failed to load") every time — take
 `uniqueVisitors` from the default 30-day Traffic view only if it can be isolated
 to the week (else null). Substack has no weekly open rate; `openRate` is the
 average of the week's posts' per-post engagement-rate column (Kevin's decision,
-2026-07-02). Fast path from the stats page: `summary-v2?range=2` →
+2026-07-02). Check before relying on that wording: every week recorded from
+September to December 2026 holds the posts' **open rate** (`stats.open_rate` × 100,
+for example 32.8 for the week of Dec 7), not the engagement rate, and the series
+only stays comparable if new weeks do the same. Fast path from the stats page: `summary-v2?range=2` →
 `totalSubscribersEnd` is the current total, and
 `/api/v1/post_management/published?offset=0&limit=8&order_by=post_date&order_direction=desc`
 lists posts with `stats.views` and `stats.engagement_rate`. A week with no post
@@ -186,23 +208,31 @@ screenshot (scroll right for watch time and subscribers). Columns: Likes,
 Comments added, Shares, Views, Thumbnail impressions, Thumbnail CTR, Watch time,
 Subscribers. Fields: `subscribers` (current), `views`, `impressions`,
 `likes`, `comments`, `engagements` (= likes + comments + shares), `impressionsCtr`,
-`watchHours`, `posts` (videos and Shorts published in the week).
+`watchHours`, `posts` (videos and Shorts published in the week). Current
+subscribers are on the Studio dashboard card; for `posts`, count rows by date on
+`…/videos/upload` and `…/videos/short`.
 
 ### facebook — Torchbearer Community page (browser, or Meta API)
 The Business Suite date picker ignores automated clicks. Use
 `https://business.facebook.com/latest/insights/results?asset_id=947794068426173`
 — its page text exposes **daily value arrays with epoch-second timestamps** for
 views, viewers, content interactions, link clicks, visits, and follows over the
-last 28 days; sum the seven days of the week. Current followers from the page
-itself (`facebook.com/profile.php?id=61587232704207`). Fields: `followers`,
+last 28 to 30 days; sum the seven days of the week. Current followers from the page
+itself (`facebook.com/profile.php?id=61587232704207`). For `posts`, count rows by
+Date published on
+`https://business.facebook.com/latest/posts/published_posts?asset_id=947794068426173`.
+Fields: `followers`,
 `views`, `viewers`, `engagements` (content interactions), `viewsCtr`
 (= link clicks ÷ views × 100), `linkClicks`, `posts`.
 
 ### threads — @torchbearercommunity (browser, or Threads API)
-`https://www.threads.net/insights`, last 7 days. Insights are gated until the
-account passes 100 followers ("Insights await") — until then only `followers`
-(profile header) is available and the rest stay null. Fields: `followers`,
-`views`, `interactions`, `profileVisits`.
+`https://www.threads.com/insights?start_date=<Monday>&end_date=<Sunday>` opens
+Insights on the exact week (verified 2026-12-15; the range menu also offers Custom).
+The Summary cards give Views, Viewers, Net followers and Interactions, and page
+text reads them. Insights are no longer gated at 100 followers: they showed with
+18. There is no profile-visits figure, so `profileVisits` stays unrecorded.
+`followers` comes from the profile header at `threads.com/@torchbearercommunity`.
+Fields: `followers`, `views`, `interactions`, `profileVisits`.
 
 ### bluesky — jointorchbearer.bsky.social (API only)
 The Monday GitHub Actions job collects it from the public API (no credentials);

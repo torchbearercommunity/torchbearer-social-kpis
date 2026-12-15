@@ -2227,6 +2227,55 @@
           "engagementRate": 13.8,
           "linkClicks": 4,
           "posts": 3
+        },
+        "instagram": {
+          "followers": 224,
+          "views": 319,
+          "reach": 205,
+          "interactions": 33,
+          "profileVisits": 46,
+          "reachToInteractionRate": 16.1
+        },
+        "substack": {
+          "subscribers": 390,
+          "posts": 1,
+          "views": 221,
+          "openRate": 32.8
+        },
+        "x": {
+          "followers": 519,
+          "verifiedFollowers": 165,
+          "impressions": 1065,
+          "engagements": 33,
+          "engagementRate": 3.1,
+          "profileVisits": 1,
+          "linkClicks": 0,
+          "posts": 1
+        },
+        "youtube": {
+          "subscribers": 108,
+          "views": 1440,
+          "impressions": 446,
+          "likes": 44,
+          "comments": 9,
+          "engagements": 59,
+          "impressionsCtr": 3.4,
+          "watchHours": 9.1,
+          "posts": 1
+        },
+        "threads": {
+          "followers": 18,
+          "views": 8,
+          "interactions": 0
+        },
+        "facebook": {
+          "followers": 51,
+          "views": 753,
+          "viewers": 644,
+          "engagements": 45,
+          "linkClicks": 0,
+          "viewsCtr": 0,
+          "posts": 1
         }
       }
     }

@@ -5,19 +5,19 @@
     "start": "2026-12-07",
     "end": "2026-12-13"
   },
-  "totalAudience": 1532,
+  "totalAudience": 1559,
   "platforms": {
     "x": {
       "name": "X / Twitter",
       "handle": "@JoinTorchbearer",
       "url": "https://x.com/JoinTorchbearer",
-      "audience": 518,
+      "audience": 519,
       "audienceMetric": "followers",
-      "asOf": "2026-11-30",
-      "change": 19,
-      "changeSince": "2026-11-09",
-      "weeklyEngagements": 89,
-      "engagementsWeek": "2026-11-30"
+      "asOf": "2026-12-07",
+      "change": 1,
+      "changeSince": "2026-11-30",
+      "weeklyEngagements": 33,
+      "engagementsWeek": "2026-12-07"
     },
     "linkedin": {
       "name": "LinkedIn",
@@ -35,47 +35,47 @@
       "name": "YouTube",
       "handle": null,
       "url": "https://www.youtube.com/channel/UCo1kAWa39iW5DPIHk__qvXQ",
-      "audience": 107,
+      "audience": 108,
       "audienceMetric": "subscribers",
-      "asOf": "2026-11-30",
-      "change": 11,
-      "changeSince": "2026-11-09",
-      "weeklyEngagements": 37,
-      "engagementsWeek": "2026-11-30"
+      "asOf": "2026-12-07",
+      "change": 1,
+      "changeSince": "2026-11-30",
+      "weeklyEngagements": 59,
+      "engagementsWeek": "2026-12-07"
     },
     "facebook": {
       "name": "Facebook",
       "handle": null,
       "url": "https://www.facebook.com/profile.php?id=61587232704207",
-      "audience": 47,
+      "audience": 51,
       "audienceMetric": "followers",
-      "asOf": "2026-11-30",
-      "change": 5,
-      "changeSince": "2026-11-09",
-      "weeklyEngagements": 34,
-      "engagementsWeek": "2026-11-30"
+      "asOf": "2026-12-07",
+      "change": 4,
+      "changeSince": "2026-11-30",
+      "weeklyEngagements": 45,
+      "engagementsWeek": "2026-12-07"
     },
     "instagram": {
       "name": "Instagram",
       "handle": null,
       "url": null,
-      "audience": 210,
+      "audience": 224,
       "audienceMetric": "followers",
-      "asOf": "2026-11-30",
-      "change": 36,
-      "changeSince": "2026-11-09",
-      "weeklyEngagements": 48,
-      "engagementsWeek": "2026-11-30"
+      "asOf": "2026-12-07",
+      "change": 14,
+      "changeSince": "2026-11-30",
+      "weeklyEngagements": 33,
+      "engagementsWeek": "2026-12-07"
     },
     "substack": {
       "name": "Substack",
       "handle": null,
       "url": "https://torchbearercommunity.substack.com",
-      "audience": 383,
+      "audience": 390,
       "audienceMetric": "subscribers",
-      "asOf": "2026-11-30",
-      "change": 36,
-      "changeSince": "2026-11-09",
+      "asOf": "2026-12-07",
+      "change": 7,
+      "changeSince": "2026-11-30",
       "weeklyEngagements": null,
       "engagementsWeek": null
     },
@@ -97,11 +97,11 @@
       "url": "https://www.threads.com/@torchbearercommunity",
       "audience": 18,
       "audienceMetric": "followers",
-      "asOf": "2026-11-30",
+      "asOf": "2026-12-07",
       "change": 0,
-      "changeSince": "2026-11-09",
-      "weeklyEngagements": null,
-      "engagementsWeek": null
+      "changeSince": "2026-11-30",
+      "weeklyEngagements": 0,
+      "engagementsWeek": "2026-12-07"
     }
   },
   "audienceSeries": [
@@ -378,7 +378,7 @@
     {
       "start": "2026-12-07",
       "end": "2026-12-13",
-      "total": 1532
+      "total": 1559
     }
   ],
   "dashboardUrl": "https://torchbearercommunity.github.io/torchbearer-social-kpis/"
