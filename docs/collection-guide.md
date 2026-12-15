@@ -82,7 +82,8 @@ missed weeks cost about the same as one. Sum the days Monday to Sunday.
   Members reached: for Nov 9–15, 2026 the custom-range total (53) equalled
   the sum of the seven daily points, so summing days appears to work; it was
   previously assumed not to, so check against a custom-range total when
-  backfilling. The Followers tab charts new followers only, which does not rebuild totals.
+  backfilling (it held again on 2026-12-15: 547 for Nov 16–22 and 84 for Nov 23–29).
+  The Followers tab charts new followers only, which does not rebuild totals.
 - **Substack**: `/api/v1/publish-dashboard/summary-v2?range=N` (fetched from the
   dashboard page while signed in) returns `totalSubscribersStart`, the subscriber
   total N days ago. That gives every past week's total; it matched the recorded
@@ -147,8 +148,11 @@ extraction misses the card numbers — read them from a screenshot.
 `posts` and `linkClicks`: open
 `https://x.com/i/account_analytics/content?type=posts&sort=date&dir=desc&days=14`
 (the "Posts" filter excludes replies but keeps quote posts), wrap
-`URL.createObjectURL`, click the download icon, and read the per-post CSV: count
-rows dated Mon–Sun for `posts`, sum the `URL Clicks` column for `linkClicks`.
+`URL.createObjectURL`, click the download icon, and read the per-post CSV: sum the
+`URL Clicks` column of the rows dated Mon–Sun for `linkClicks`. For `posts`, count
+the entries dated Mon–Sun in the on-page Posts list, not the CSV rows: the export
+ignores the filter and includes replies (checked 2026-12-15: Nov 16 to Dec 7 held
+8 entries on the Posts list, 7 on the `type=replies` list, and 15 CSV rows).
 Fields: `followers`, `verifiedFollowers`, `impressions`, `engagements`,
 `engagementRate`, `profileVisits`, `linkClicks`, `posts`. Historical follower
 counts are not shown, so backfilled weeks leave `followers` null.
@@ -188,6 +192,16 @@ reached and Clicks. `engagements` = reactions + comments + reposts + clicks;
 `engagementRate` = engagements ÷ impressions × 100. Followers from the sidebar
 (current only). Fields: `followers`, `membersReached`, `impressions`,
 `engagements`, `engagementRate`, `linkClicks` (the Clicks metric), `posts`.
+When moving the custom range to a later week, type the End date first, and press
+Tab after each date so the field commits.
+`posts`: the **Content engagement** table lower on the same page has its own Time
+range control (it filters by the date a post was created; set it to the week).
+Count only the rows that show numbers. A row whose metric cells are all "-" is
+another account's post that the page reposted, whatever its Post type says (the
+column shows the original's media type; "Repost" appears on only some of them):
+LinkedIn shows analytics only for posts the page itself started. Checked
+2026-12-15 against the Page posts feed (`…/admin/page-posts/published/`), where
+every "-" row carries "Torchbearer Community reposted this".
 
 ### youtube — channel UCo1kAWa39iW5DPIHk__qvXQ (browser, or API for subscribers)
 Studio → Insights → **Advanced mode**. Since Studio renamed Analytics to
