@@ -49,19 +49,24 @@ that is the browser to-do list.
    - Kevin's personal profile `6f74ec9d-ec80-44b7-b0da-64fb931a8ddf`:
      linkedin, facebook.
 
-   Call `list_connected_browsers` first. **If the TBC ID is not listed**, that
-   profile's Chrome window is closed or its extension is asleep. The ID itself
-   has not changed, and another browser in the list is not the TBC profile (on
-   2026-12-15 an unknown third browser was listed, signed in as @kevinlotto).
-   Open the TBC window; the script also waits 15 seconds for the extension:
+   Call `list_connected_browsers` first. **If either ID is not listed**, that
+   profile's Chrome window is closed or its extension is asleep; after a PC
+   restart both are missing. The IDs themselves have not changed, and another
+   browser in the list is not the missing profile (on 2026-12-15 an unknown third
+   browser was listed, signed in as @kevinlotto). Open only the missing
+   profile's window by running the one line that matches; the script also waits
+   15 seconds for the extension:
    ```
-   node scripts/open-tbc-chrome.mjs
+   node scripts/open-chrome-profile.mjs tbc            # the TBC ID is missing
+   node scripts/open-chrome-profile.mjs personal       # the personal ID is missing
+   node scripts/open-chrome-profile.mjs tbc personal   # both are missing
    ```
-   Then list again. Still missing: collect the personal-profile platforms first
-   and list once more afterwards. Missing even then: put instagram, substack, x,
-   youtube and threads on the `blocked` list and tell Kevin in the Discord
-   summary that the TBC Chrome window would not connect. Whenever this step ran,
-   say so in the summary, and whether it worked.
+   Then list again. A profile still missing: collect the other profile's
+   platforms first and list once more afterwards. Missing even then: put its
+   platforms on the `blocked` list (TBC: instagram, substack, x, youtube,
+   threads; personal: linkedin, facebook) and tell Kevin in the Discord summary
+   that its Chrome window would not connect. Whenever this step ran, say so in
+   the summary, and whether it worked.
 
    `select_browser` the TBC one first (never AskUserQuestion), then
    `tabs_context_mcp` with `createIfEmpty`, and confirm

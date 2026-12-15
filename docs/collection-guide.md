@@ -54,16 +54,20 @@ profile's extension is simply not connected: that day it came back under the sam
 ID three seconds after the TBC Chrome window became active. The IDs themselves
 have not changed since November.
 
-`node scripts/open-tbc-chrome.mjs` opens a Chrome window on the TBC profile
-(folder `Profile 7`, display name TBC) for that case, and the runbook calls it
-when the ID is missing. An idle profile can also drop off the list for a few
-minutes while its window is open: on 2026-12-15 all three browsers lost the
+`node scripts/open-chrome-profile.mjs tbc` opens a Chrome window on the TBC
+profile (folder `Profile 7`, display name TBC) for that case, and
+`… personal` does the same for Kevin's profile (folder `Default`, display name
+Kevin Personal); name both after a PC restart, when neither is open. The runbook
+calls it when an ID is missing. An idle profile can also drop off the list for a
+few minutes while its window is open: on 2026-12-15 all three browsers lost the
 connection at 16:44 UTC, the two in use were back within seconds, and the idle TBC
-one returned by itself at 16:49. The extension's background worker wakes on tab
-and window events, so a new window should bring it back. Checked that day: the
-script opens the window, and a Chrome it starts outlives the script. Not yet
-checked: a reconnect from a disconnected state, because the profile was connected
-during the test. Update this paragraph the first time the step runs for real.
+one returned by itself at 16:49 (and again at 17:11 after another idle spell). The
+extension's background worker wakes on tab and window events, so a new window
+should bring it back. Checked that day: the script opens each profile's window in
+a running Chrome; with Chrome closed (tried on a throwaway data folder) one Chrome
+starts, takes both profiles, and outlives the script. Not yet checked: a reconnect
+from a disconnected state, because both profiles were connected during the tests.
+Update this paragraph the first time the step runs for real.
 
 ## Catching up after missed weeks (methods proven on 2026-11-12)
 

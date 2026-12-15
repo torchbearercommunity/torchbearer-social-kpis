@@ -23,8 +23,9 @@ minute). This repo is the only home for the project: the earlier
   Its keys are repository secrets with the same names as `.env.example`.
 - `scripts/` — `preflight.mjs` (what mode/what is configured), `fetch-api.mjs`
   (API collectors), `add-week.mjs` (create/patch a week by hand), `validate.mjs`,
-  `build.mjs`, `notify.mjs` (Discord), `open-tbc-chrome.mjs` (opens the TBC
-  Chrome window when its extension is not connected). `merge-legacy-kpis.mjs` and
+  `build.mjs`, `notify.mjs` (Discord), `open-chrome-profile.mjs` (opens the TBC
+  or personal Chrome window when its extension is not connected).
+  `merge-legacy-kpis.mjs` and
   `migrate-legacy-datajs.cjs` are the one-off importers that built the history;
   do not re-run them.
 - `docs/collection-guide.md` — per-platform pages, handles, field mapping, and
@@ -72,7 +73,8 @@ summary. Full detail in the skill file.
   Confirm before collecting: `x.com/i/account_analytics` shows
   @JoinTorchbearer only in the TBC profile. A missing ID nearly always means that
   profile's window is closed or its extension is asleep, not a new ID: the runbook
-  opens the TBC window with `node scripts/open-tbc-chrome.mjs` and lists again.
+  opens the window with `node scripts/open-chrome-profile.mjs tbc` (or
+  `personal`, or both) and lists again.
   If the IDs really no longer match, identify the profiles by that check and
   report the new IDs in the Discord summary.
   The extension only navigates domains Kevin has allowed; a "Navigation to this
