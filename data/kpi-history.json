@@ -2218,6 +2218,15 @@
           "engagements": 0,
           "posts": 0,
           "followers": 40
+        },
+        "linkedin": {
+          "followers": 209,
+          "membersReached": 39,
+          "impressions": 87,
+          "engagements": 12,
+          "engagementRate": 13.8,
+          "linkClicks": 4,
+          "posts": 3
         }
       }
     }

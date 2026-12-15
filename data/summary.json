@@ -5,7 +5,7 @@
     "start": "2026-12-07",
     "end": "2026-12-13"
   },
-  "totalAudience": 1527,
+  "totalAudience": 1532,
   "platforms": {
     "x": {
       "name": "X / Twitter",
@@ -23,13 +23,13 @@
       "name": "LinkedIn",
       "handle": null,
       "url": "https://www.linkedin.com/company/109655987",
-      "audience": 204,
+      "audience": 209,
       "audienceMetric": "followers",
-      "asOf": "2026-11-30",
-      "change": 22,
-      "changeSince": "2026-11-09",
-      "weeklyEngagements": 15,
-      "engagementsWeek": "2026-11-30"
+      "asOf": "2026-12-07",
+      "change": 5,
+      "changeSince": "2026-11-30",
+      "weeklyEngagements": 12,
+      "engagementsWeek": "2026-12-07"
     },
     "youtube": {
       "name": "YouTube",
@@ -378,7 +378,7 @@
     {
       "start": "2026-12-07",
       "end": "2026-12-13",
-      "total": 1527
+      "total": 1532
     }
   ],
   "dashboardUrl": "https://torchbearercommunity.github.io/torchbearer-social-kpis/"
